@@ -1,15 +1,47 @@
+@media (max-width: 600px) {
+  /* Logo above the title instead of beside it */
+  header .container.horizontal {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  header img {
+    width: 120px !important;
+  }
+
+  /* Both menus become vertical lists */
+  nav .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+    font-size: 16px !important;
+  }
+}
+
 header {
   background-color: #2c3a4e;
   margin: 0;
   padding: 0;
 }
 
+p {
+    line-height: 1.6;
+  }
+
 a {text-decoration: none; }
-  
+
+a:visited {
+  color: #b7b0cf;
+}
+
+a:link {
+  color: #62b2f5;
+}  
 
 nav {
 background-color: #2c3a4e;
-font-size: clamp(15px, 4vw, 24px); 
+font-size: clamp(14px, 2vw, 20px); 
 }
 
 .container {
@@ -40,6 +72,7 @@ body {
 color: white;
   margin: 0;
   padding: 0;
+  font-family: Lexend Deca, sans-serif;
 }
 
 
@@ -53,7 +86,7 @@ h1 {
 
 h2 {
   color: white; 
-  font-family: Verdana, Tahoma, sans-serif;
+  font-family: Lexend Deca, sans-serif;
   font-size:clamp(10px,5vw,20px);
   margin-top: 0;
   margin-bottom: 0;
@@ -69,26 +102,47 @@ h3 {
 
 h4 {
   color: white; 
-  font-family: Verdana, Tahoma, sans-serif;
+  font-family: Lexend Deca, sans-serif;
   font-size: 20px;
 }
 
 p {
-  font-family: Verdana, Tahoma, sans-serif;
+  font-family: Lexend Deca, sans-serif;
 }
 
 ul {
-  font-family: Verdana, Tahoma, sans-serif;
+  font-family: Lexend Deca, sans-serif;
 }
 
 li {
-  font-family: Verdana, Tahoma, sans-serif;
+  font-family: Lexend Deca, sans-serif;
 }
 
 footer {
   background-color: #2c3a4e;
   display: flex;
   flex-direction: row;
+}
+
+.grid-container {
+  display: grid;
+  /* Defines 3 columns, each taking up an equal fraction of the available space */
+  grid-template-columns: 1fr 1fr 1fr;
+  /* Alternatively, use repeat() for conciseness: grid-template-columns: repeat(3, 1fr); */
+  
+  /* Adds space between grid items */
+  gap: 10px; /* Shorthand for grid-row-gap and grid-column-gap */
+  
+  /* Optional: set a default height for rows */
+  grid-auto-rows: 100px;
+}
+
+.grid-item {
+  /* Add styling to make the items visible */
+  background-color: #f1f1f1;
+  border: 1px solid #ccc;
+  padding: 20px;
+  text-align: center;
 }
 
 .photobanner {
@@ -153,3 +207,83 @@ footer {
  }
  
 }
+
+/* ==========================================================
+   MidSEC: modern polish (layout and shape only)
+   Paste at the END of styles.css.
+   No font sizes here. The only colours are in the table and
+   button sections (and the transparent shadow tint).
+   ========================================================== */
+
+/* Content box: rounded corners, soft shadow, more breathing room */
+body > div:not([id]) {
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  margin-top: 36px !important;
+  margin-bottom: 56px !important;
+  padding-top: 28px !important;
+  padding-bottom: 36px !important;
+}
+
+/* Spacing under headings and between paragraphs */
+h3 { line-height: 1.15; margin-bottom: 0.4em; }
+h4 { margin-bottom: 0.6em; }
+p  { margin: 0 0 1.1em; }
+
+/* Photos: rounded corners; captions sit neatly under each photo */
+body > div:not([id]) img { border-radius: 10px; }
+body > div:not([id]) > figcaption { display: block; margin: 6px 0 28px; }
+
+/* Navigation: underline bar under the page you're on
+   (uses the text's own colour, so it follows your inline colours) */
+nav .container > div,
+nav .container > a:not([href]) {
+  box-shadow: inset 0 -2px 0 currentColor;
+  padding-bottom: 4px;
+}
+nav .container { letter-spacing: 0.04em; }
+
+/* Data tables (Accommodation, Program): shaded header row, light row dividers.
+   Logo grids use <table border="0"> and are left alone.
+   !important is needed to override the <style> block on those pages. */
+table:not([border="0"]) { border: none !important; border-collapse: collapse; width: 100%; margin: 1em 0 1.5em; }
+table:not([border="0"]) th,
+table:not([border="0"]) td { border: none !important; padding: 10px 12px !important; text-align: left; vertical-align: top; }
+table:not([border="0"]) th { background: rgba(124, 196, 255, 0.12); font-weight: 600; }
+table:not([border="0"]) tr { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+table:not([border="0"]) tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+
+/* Tables that need vertical gridlines (e.g. the Program schedule):
+   add class="grid" to the <table> tag. Text is centred to suit merged cells. */
+table.grid th,
+table.grid td { border-left: 1px solid rgba(255, 255, 255, 0.1) !important; text-align: center; }
+table.grid th:first-child,
+table.grid td:first-child { border-left: none !important; }
+
+/* Button: add class="button" to any link you want as a button, e.g.
+   <a class="button" href="...">Subscribe to the mailing list</a> */
+a.button, a.button:link, a.button:visited {
+  display: inline-block;
+  padding: 0.65em 1.5em;
+  background: #7cc4ff;
+  color: #0f1b2d !important;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+a.button:hover { background: #c2e6ff; transform: translateY(-1px); }
+
+/* Header: soft shadow onto the water below.
+   On workshop pages the shadow sits under the sub-menu instead. */
+header, header + nav {
+  position: relative;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+header + nav { z-index: 1; }
+
+/* Footer: a little more room */
+footer { padding: 20px 0 24px; }
+
+/* Smooth scrolling for in-page links */
+html { scroll-behavior: smooth; }

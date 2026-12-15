@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>MidSEC Contact</title>
+    <title>MidSEC Site Credits</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link href='https://fonts.googleapis.com/css?family=Bakbak One' rel='stylesheet'>
@@ -19,6 +19,13 @@
       }
     </style>
   </head>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(function() {
+        $('#footer-placeholder').load('footer.html');
+    });
+</script>
   
   <body style="padding-left:0px;padding-right:0px;">
     <header style="position:relative; left: 0%; width: 100%; margin-left: 0px;margin-right: 0px;margin-top: 0px;">
@@ -28,17 +35,18 @@
         <a href="http://midsec.info/index"><img src="img/Logo.png" style="width:20vw;height:auto;max-width:220px; max-height:220px"></a>
       </div>
       <div Style="margin-left:10px; margin-top:5px;">
-        <br>
+        <br  class="hide-on-mobile">
         <h1>MidSEC</h1>
         <h2>Midwater Science and Engineering Community</h2>
         <br>
      <nav>
       <div Style="color:white; position:relative; width: 100%; max-width: 800px; margin-left:auto; margin-right:auto; margin-top:10px; " class="container space-between">
-        <a href="https://midwater-biodiversity.github.io/midsec.github.io/index" Style="color:#006fbe">CONFERENCE</a>
-        <a href="https://midwater-biodiversity.github.io/midsec.github.io/community" Style="color:#006fbe">COMMUNITY</a>
+         <a href="https://midwater-biodiversity.github.io/midsec.github.io/index" Style="color:#006fbe">COMMUNITY</a>
+        <a href="https://midwater-biodiversity.github.io/midsec.github.io/bioblitz" Style="color:#006fbe">WORKSHOP</a>
+        <a href="https://midwater-biodiversity.github.io/midsec.github.io/conference" Style="color:#006fbe">CONFERENCE</a>
         <a href="https://midwater-biodiversity.github.io/midsec.github.io/contact" Style="color:#006fbe">CONTACT</a>
       </div>
-      <br>
+      <br  class="hide-on-mobile">
     </nav>
       </div>
         </div>
@@ -48,15 +56,14 @@
     
     <br>
     
-  <div Style="position:relative; max-width: 700px; width: 80%; margin-left:auto; margin-right:auto; background-color:#2c3a4e; padding-left: 2%; padding-right: 2%; padding-top: 15px; padding-bottom: 15px">
+  <div Style="position:relative; max-width: 700px; width: 80%; min-height: 500px; margin-left:auto; margin-right:auto; background-color:#2c3a4e; padding-left: 2%; padding-right: 2%; padding-top: 15px; padding-bottom: 15px">
     <br>
 <h2>Site Credits</h2>
     <br>
 
     <p>Logo design: Nicholas Bezio</p>
     <p>Background images courtesy of <a href="https://www.phylopic.org/" Style="color:#006fbe;">phylopic.org</a><br>
-      <br>
-      Interior and exterior conference venue images courtesy of Bäckaskog Castle.<br>
+      <br> Interior and exterior photos of the Portobello Marine Laboratory courtesy of University of Otago Department of Marine Science.<br>
       <br>
       Special thanks to Eric Warrant and the International Conference on Invertebrate Vision organizers for their assistance.<br>
     <p>Site design and development: Samantha Bullock, Bronwyn Evans, Karen Osborn, Jan Hemmi</p>
@@ -69,40 +76,22 @@
   </div>
 <br>
 
-<footer style="position:relative; left: 0%; width: 100%;">
-    <div Style="position:relative; width: 90%; margin-left:auto; margin-right:auto">
-      <br>
-      <div class="container space-evenly">
-        <div style="width:30%;">
-          <p style="font-family:Lexend Deca,Verdana,sans-serif; font size:1vw">SPONSORS</p>
-          <div>
-            <a href="https://www.uwa.edu.au/"><img src="img/Logo_UWA.png"; style="width:30%;height:auto;min-width:70px;margin-right:1px;"></a>
-            <a href="https://www.spf.org/opri/en/projects/oceanshot.html"><img src="img/Logo_oceanshot.png"; style="width:15%;height:auto;min-width:35px"></a>
-          </div>
-        </div>
-        <div style="width:30%;">
-          <div style="margin-left:auto;margin-right:auto; width:50%">
-          <p style="font-family:Lexend Deca,Verdana,sans-serif; font size:1vw; margin left:20%">CONTACT</p>
-          <p><a href="mailto:midwater-biodiversity@uwa.edu.au"Style="color:#006fbe;">Contact us</a></p>
-          <p>
-            <a href="https://maillists.uwa.edu.au/mailman/listinfo/midsec-announcements" Style="color:#006fbe;">Subscribe to the mailing list</a><br>
-            <a href="https://midwater-biodiversity.github.io/midsec.github.io/credits" Style="color:#006fbe;">Site credits</a>
-          </p>
-          </div>
-        </div>
-        <div style="width:29%;">
-          <div style="margin-left:auto;margin-right:auto; width:100px">
-          <p style="font-family:Lexend Deca,Verdana,sans-serif">NAVIGATION</p>
-          <p>
-          <a href="https://midwater-biodiversity.github.io/midsec.github.io/index" Style="color:#006fbe;">Conference</a><br>
-          <a href="https://midwater-biodiversity.github.io/midsec.github.io/community" Style="color:#006fbe;">Community</a><br>
-          <a href="https://midwater-biodiversity.github.io/midsec.github.io/contact" Style="color:#006fbe;">Organizers</a>
-          </p>
-          </div>
-        </div>
-      </div>
-      <br>
-    </div>
-  </footer>
+<div id="footer-placeholder"></div>
+     <script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const positions = getComputedStyle(document.body).backgroundPosition.split(', ');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          positions[10] = `center ${window.scrollY * 0.4}px`;
+          document.body.style.backgroundPosition = positions.join(', ');
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+</script>
 </body>
 </html>
