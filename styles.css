@@ -1,3 +1,24 @@
+@media (max-width: 600px) {
+  /* Logo above the title instead of beside it */
+  header .container.horizontal {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  header img {
+    width: 120px !important;
+  }
+
+  /* Both menus become vertical lists */
+  nav .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+    font-size: 16px !important;
+  }
+}
+
 header {
   background-color: #2c3a4e;
   margin: 0;
