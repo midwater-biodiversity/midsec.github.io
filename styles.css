@@ -243,13 +243,15 @@ nav .container > a:not([href]) {
 }
 nav .container { letter-spacing: 0.04em; }
 
-/* Tables (Accommodation, Program): shaded header row, light row dividers.
+/* Data tables (Accommodation, Program): shaded header row, light row dividers.
+   Logo grids use <table border="0"> and are left alone.
    !important is needed to override the <style> block on those pages. */
-table { border: none !important; border-collapse: collapse; width: 100%; margin: 1em 0 1.5em; }
-th, td { border: none !important; padding: 10px 12px !important; text-align: left; vertical-align: top; }
-th { background: rgba(124, 196, 255, 0.12); font-weight: 600; }
-tr { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+table:not([border="0"]) { border: none !important; border-collapse: collapse; width: 100%; margin: 1em 0 1.5em; }
+table:not([border="0"]) th,
+table:not([border="0"]) td { border: none !important; padding: 10px 12px !important; text-align: left; vertical-align: top; }
+table:not([border="0"]) th { background: rgba(124, 196, 255, 0.12); font-weight: 600; }
+table:not([border="0"]) tr { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+table:not([border="0"]) tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
 
 /* Button: add class="button" to any link you want as a button, e.g.
    <a class="button" href="...">Subscribe to the mailing list</a> */
