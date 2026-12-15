@@ -274,6 +274,11 @@ a.button, a.button:link, a.button:visited {
 }
 a.button:hover { background: #c2e6ff; transform: translateY(-1px); }
 
+/* Header: soft shadow onto the water below.
+   On workshop pages the shadow sits under the sub-menu instead. */
+header, header + nav { position: relative; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+header + nav { z-index: 1; }
+
 /* Footer: a little more room */
 footer { padding: 20px 0 24px; }
 
