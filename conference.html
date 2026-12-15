@@ -207,7 +207,7 @@ MidSEC’s inaugural <strong>conference</strong> was conceived as a small, in-pe
     window.addEventListener('scroll', () => {
       if (!ticking) {
         requestAnimationFrame(() => {
-          positions[10] = `center ${window.scrollY * -0.4}px`;
+          positions[10] = `center ${window.scrollY * 0.4}px`;
           document.body.style.backgroundPosition = positions.join(', ');
           ticking = false;
         });
