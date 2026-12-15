@@ -207,3 +207,66 @@ footer {
  }
  
 }
+
+/* ==========================================================
+   MidSEC: modern polish (layout and shape only)
+   Paste at the END of styles.css.
+   No font sizes here. The only colours are in the table and
+   button sections (and the transparent shadow tint).
+   ========================================================== */
+
+/* Content box: rounded corners, soft shadow, more breathing room */
+body > div:not([id]) {
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  margin-top: 36px !important;
+  margin-bottom: 56px !important;
+  padding-top: 28px !important;
+  padding-bottom: 36px !important;
+}
+
+/* Spacing under headings and between paragraphs */
+h3 { line-height: 1.15; margin-bottom: 0.4em; }
+h4 { margin-bottom: 0.6em; }
+p  { margin: 0 0 1.1em; }
+
+/* Photos: rounded corners; captions sit neatly under each photo */
+body > div:not([id]) img { border-radius: 10px; }
+body > div:not([id]) > span { display: block; margin: 6px 0 28px; }
+
+/* Navigation: underline bar under the page you're on
+   (uses the text's own colour, so it follows your inline colours) */
+nav .container > div,
+nav .container > a:not([href]) {
+  box-shadow: inset 0 -2px 0 currentColor;
+  padding-bottom: 4px;
+}
+nav .container { letter-spacing: 0.04em; }
+
+/* Tables (Accommodation, Program): shaded header row, light row dividers.
+   !important is needed to override the <style> block on those pages. */
+table { border: none !important; border-collapse: collapse; width: 100%; margin: 1em 0 1.5em; }
+th, td { border: none !important; padding: 10px 12px !important; text-align: left; vertical-align: top; }
+th { background: rgba(124, 196, 255, 0.12); font-weight: 600; }
+tr { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+
+/* Button: add class="button" to any link you want as a button, e.g.
+   <a class="button" href="...">Subscribe to the mailing list</a> */
+a.button, a.button:link, a.button:visited {
+  display: inline-block;
+  padding: 0.65em 1.5em;
+  background: #7cc4ff;
+  color: #0f1b2d !important;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+a.button:hover { background: #c2e6ff; transform: translateY(-1px); }
+
+/* Footer: a little more room */
+footer { padding: 20px 0 24px; }
+
+/* Smooth scrolling for in-page links */
+html { scroll-behavior: smooth; }
