@@ -17,6 +17,12 @@
       nav {
         font-family: 'Lexend Deca';
       }
+      /* Hides the element on screens 768px wide or smaller */
+  @media (max-width: 600px) {
+    .hide-on-mobile {
+      display: none;
+    }
+  }
     </style>
   </head>
 
@@ -35,7 +41,7 @@
         <a href="http://midsec.info/index"><img src="img/Logo.png" style="width:20vw;height:auto;max-width:220px; max-height:220px"></a>
       </div>
       <div Style="margin-left:10px; margin-top:5px;">
-        <br>
+        <br  class="hide-on-mobile">
         <h1>MidSEC</h1>
         <h2>Midwater Science and Engineering Community</h2>
         <br>
@@ -46,7 +52,7 @@
         <a href="https://midwater-biodiversity.github.io/midsec.github.io/conference" Style="color:#006fbe">CONFERENCE</a>
         <a href="https://midwater-biodiversity.github.io/midsec.github.io/contact" Style="color:#006fbe">CONTACT</a>
       </div>
-      <br>
+      <br  class="hide-on-mobile">
     </nav>
       </div>
         </div>
