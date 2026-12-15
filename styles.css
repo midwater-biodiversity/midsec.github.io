@@ -253,6 +253,13 @@ table:not([border="0"]) th { background: rgba(124, 196, 255, 0.12); font-weight:
 table:not([border="0"]) tr { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 table:not([border="0"]) tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
 
+/* Tables that need vertical gridlines (e.g. the Program schedule):
+   add class="grid" to the <table> tag. Text is centred to suit merged cells. */
+table.grid th,
+table.grid td { border-left: 1px solid rgba(255, 255, 255, 0.1) !important; text-align: center; }
+table.grid th:first-child,
+table.grid td:first-child { border-left: none !important; }
+
 /* Button: add class="button" to any link you want as a button, e.g.
    <a class="button" href="...">Subscribe to the mailing list</a> */
 a.button, a.button:link, a.button:visited {
