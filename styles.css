@@ -232,7 +232,7 @@ p  { margin: 0 0 1.1em; }
 
 /* Photos: rounded corners; captions sit neatly under each photo */
 body > div:not([id]) img { border-radius: 10px; }
-body > div:not([id]) > span { display: block; margin: 6px 0 28px; }
+body > div:not([id]) > figcaption { display: block; margin: 6px 0 28px; }
 
 /* Navigation: underline bar under the page you're on
    (uses the text's own colour, so it follows your inline colours) */
