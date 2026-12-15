@@ -119,5 +119,20 @@
     </div>
     <br>
 <div id="footer-placeholder"></div>
-
+    <script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const positions = getComputedStyle(document.body).backgroundPosition.split(', ');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          positions[10] = `center ${window.scrollY * 0.4}px`;
+          document.body.style.backgroundPosition = positions.join(', ');
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+</script>
 </body>
