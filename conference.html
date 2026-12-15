@@ -201,11 +201,20 @@ MidSEC’s inaugural <strong>conference</strong> was conceived as a small, in-pe
   <div id="footer-placeholder"></div>
   </div>
     <script>
-  const positions = getComputedStyle(document.body).backgroundPosition.split(', ');
-  window.addEventListener('scroll', () => {
-    positions[10] = `center ${window.scrollY * 0.4}px`;
-    document.body.style.backgroundPosition = positions.join(', ');
-  }, { passive: true });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const positions = getComputedStyle(document.body).backgroundPosition.split(', ');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          positions[10] = `center ${window.scrollY * -0.4}px`;
+          document.body.style.backgroundPosition = positions.join(', ');
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
 </script>
 </body>
 </html>
